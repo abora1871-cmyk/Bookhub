@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookShare - Buy & Sell Old Books</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top App Header -->
+  <header class="fk-header">
+    <div class="top-tabs">
+      <div class="top-tab active" onclick="filterCategory('All', this)">
+        <div class="tab-icon-box yellow-active">📚</div>
+        <span>BookShare</span>
+      </div>
+      <div class="top-tab" onclick="filterCategory('Under99', this)">
+        <div class="tab-icon-box">🏷️</div>
+        <span>Under ₹99</span>
+      </div>
+      <div class="top-tab" onclick="filterCategory('Competitive', this)">
+        <div class="tab-icon-box">🎯</div>
+        <span>JEE / NEET</span>
+      </div>
+      <div class="top-tab" onclick="filterCategory('School', this)">
+        <div class="tab-icon-box">🏫</div>
+        <span>NCERT</span>
+      </div>
+    </div>
+
+    <div class="location-row">
+      <div class="location-pill" onclick="changeLocation()">
+        <span>📍</span>
+        <span id="user-location">Raraiyah, Jorhat, Assam...</span>
+        <span>⌄</span>
+      </div>
+      <div class="right-badges">
+        <span class="sync-pill" id="sync-status" title="Database Status">🟢 Live</span>
+        <span class="coin-pill">⚡ <b id="coin-count">10</b></span>
+      </div>
+    </div>
+  
+    <div class="search-wrapper">
+      <div class="search-box">
+        <span class="s-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search old books, NCERT, novels..." onkeyup="renderBooks()">
+        <span class="s-icon-right">🎙️</span>
+        <span class="s-icon-right">📷</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN HOME / BUY SCREEN -->
+  <main id="buy-section" class="main-content">
+    
+    <div class="mini-cat-row">
+      <button class="mini-icon-btn active" onclick="filterCategory('All', null)">🛍️</button>
+      <button class="mini-chip" onclick="filterCategory('School', null)">Class 9-12</button>
+      <button class="mini-chip" onclick="filterCategory('College', null)">College</button>
+      <button class="mini-chip" onclick="filterCategory('Novels', null)">Novels</button>
+      <button class="mini-chip" onclick="filterCategory('Under99', null)">Under ₹99</button>
+    </div>
+
+    <!-- Hero Promo Banner -->
+    <div class="hero-banner" onclick="showTab('sell')">
+      <div class="hero-badges">
+        <span class="badge-orange">BOOK SALE</span>
+        <span class="badge-dark">⚡ LOWEST PRICES</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-text">
+          <div class="brand-title">STUDENT EXCHANGE</div>
+          <h2>Old Books<br>From ₹49</h2>
+          <p>Tap any book to view photos & bargain</p>
+        </div>
+        <div class="hero-visual">📚🏷️</div>
+      </div>
+    </div>
+
+    <div class="carousel-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <!-- Vibrant Red Section: "Still looking for these?" -->
+    <section class="red-deals-section">
+      <div class="red-header">
+        <h3>Still looking for these?</h3>
+        <span>Deals for you</span>
+      </div>
+      <div id="deals-carousel" class="horizontal-cards"></div>
+    </section>
+
+    <!-- "Suggested For You" Section -->
+    <section class="suggested-section">
+      <div class="suggested-header">
+        <h3>Suggested For You</h3>
+        <button class="arrow-circle-btn" onclick="resetFilters()">➔</button>
+      </div>
+      <div id="book-list" class="suggested-grid"></div>
+    </section>
+  </main>
+
+  <!-- SELL BOOK SCREEN -->
+  <section id="sell-section" class="sell-container hidden">
+    <div class="form-card">
+      <div class="form-top">
+        <h2>Post Your Old Book</h2>
+        <button class="close-btn" onclick="showTab('buy')">✕</button>
+      </div>
+      <p class="form-sub">Earn +10 ⚡ coins when you list a book for students!</p>
+
+      <form id="sell-form">
+        <label>Book Title *</label>
+        <input type="text" id="book-title" placeholder="e.g., Organic Chemistry Easy Notes" required>
+
+        <div class="two-col">
+          <div>
+            <label>Category *</label>
+            <select id="book-category">
+              <option value="School">School / NCERT</option>
+              <option value="Competitive">JEE / NEET</option>
+              <option value="College">College</option>
+              <option value="Novels">Novels</option>
+            </select>
+          </div>
+          <div>
+            <label>Condition *</label>
+            <select id="book-condition">
+              <option value="Like New">Like New</option>
+              <option value="Good (Light Notes)">Good (Light Notes)</option>
+              <option value="Readable / Used">Readable / Used</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label>Original MRP (₹) *</label>
+            <input type="number" id="book-mrp" placeholder="e.g., 450" required>
+          </div>
+          <div>
+            <label>Your Price (₹) *</label>
+            <input type="number" id="book-price" placeholder="e.g., 120" required>
+          </div>
+        </div>
+
+        <label>Your Name & Area *</label>
+        <input type="text" id="seller-name" placeholder="e.g., Rahul (Raraiyah, Jorhat)" required>
+
+        <label>WhatsApp Number (with 91) *</label>
+        <input type="tel" id="seller-phone" placeholder="e.g., 919876543210" required>
+
+        <label>Upload Photos (Select 1 to 3 photos) *</label>
+        <input type="file" id="book-photo" accept="image/*" multiple required>
+
+        <button type="submit" class="post-submit-btn" id="submit-btn">🚀 Post Book Live</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FULL PRODUCT DETAIL MODAL -->
+  <div id="detail-modal" class="detail-modal hidden">
+    <div class="detail-header">
+      <button class="back-circle" onclick="closeDetail()">←</button>
+      <span class="detail-nav-title">Book Details</span>
+      <button class="sold-btn" id="mark-sold-btn">🗑️ Mark Sold</button>
+    </div>
+
+    <div class="detail-body">
+      <!-- Photo Viewer + Thumbnails -->
+      <div class="gallery-box">
+        <span class="detail-badge" id="detail-discount">↓50% OFF</span>
+        <img id="detail-main-img" src="" alt="Book Photo">
+        <div id="detail-thumbs" class="thumb-row"></div>
+      </div>
+
+      <!-- Title, Condition & Price -->
+      <div class="detail-info-card">
+        <div class="tag-row">
+          <span class="cat-chip" id="detail-cat">School</span>
+          <span class="cond-chip" id="detail-cond">Like New</span>
+        </div>
+        <h2 id="detail-title">Book Title</h2>
+        
+        <div class="detail-price-row">
+          <span class="big-price" id="detail-price">₹120</span>
+          <span class="big-mrp" id="detail-mrp">₹450</span>
+          <span class="green-save" id="detail-save">You save ₹330!</span>
+        </div>
+
+        <div class="seller-box">
+          <div class="seller-avatar">👤</div>
+          <div>
+            <div class="seller-label">Listed by Seller</div>
+            <div class="seller-val" id="detail-seller">Rahul</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Bargain Offer Calculator -->
+      <div class="bargain-box">
+        <h3>💬 Make a Bargain Offer</h3>
+        <p>Want a lower price? Pick or enter your offer below to message the seller directly on WhatsApp:</p>
+        
+        <div class="quick-offers" id="quick-offers"></div>
+
+        <div class="offer-input-row">
+          <span>₹</span>
+          <input type="number" id="custom-offer" placeholder="Enter your offer price">
+          <button onclick="sendCustomBargain()">Send Offer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sticky Action Bar inside Detail Page -->
+    <div class="detail-footer">
+      <a id="detail-call-link" href="#" class="detail-call-btn">📞 Call Seller</a>
+      <a id="detail-wa-link" href="#" target="_blank" class="detail-wa-btn">💬 Chat on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Nav Bar -->
+  <div class="bottom-nav-wrapper">
+    <nav class="floating-nav">
+      <button class="f-nav-btn active" id="nav-home" onclick="showTab('buy')">
+        <span class="f-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="f-nav-btn" id="nav-sell" onclick="showTab('sell')">
+        <span class="f-icon">➕</span>
+        <span>Sell</span>
+      </button>
+      <button class="f-nav-btn" onclick="filterCategory('All', null); showTab('buy')">
+        <span class="f-icon">🎛️</span>
+        <span>Categories</span>
+      </button>
+      <button class="f-nav-btn" onclick="filterCategory('Under99', null); showTab('buy')">
+        <span class="f-icon">🔥</span>
+        <span>Deals<span class="notif-dot" id="total-badge">4</span></span>
+      </button>
+    </nav>
+
+    <button class="fab-circle" onclick="showTab('sell')" title="Sell a Book">
+      <span>➕</span>
+    </button>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden onchange="handleImageSearch(event)">
+<button onclick="document.getElementById('cameraInput').click()">📷</button>
